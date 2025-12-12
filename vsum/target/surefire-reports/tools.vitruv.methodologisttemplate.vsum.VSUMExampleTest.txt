@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: tools.vitruv.methodologisttemplate.vsum.VSUMExampleTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.044 s -- in tools.vitruv.methodologisttemplate.vsum.VSUMExampleTest

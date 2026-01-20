@@ -9,7 +9,10 @@ import java.util.List;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import mir.reactions.bcsComponent2bcsStatemachine.BcsComponent2bcsStatemachineChangePropagationSpecification;
+import mir.reations.component2StateMachine.Component2StateMachineChangePropagationSpecification;
+import mir.reations.stateMachine2Component.StateMachine2ComponentChangePropagationSpecification;
+import mir.reations.componentCleanup.ComponentCleanupChangePropagationSpecification;
+
 import tools.vitruv.change.testutils.TestUserInteraction;
 import tools.vitruv.framework.views.CommittableView;
 import tools.vitruv.framework.views.View;
@@ -45,7 +48,7 @@ public class VSUMExample {
     VirtualModel model = new VirtualModelBuilder()
         .withStorageFolder(Path.of("vsumexample"))
         .withUserInteractorForResultProvider(new TestUserInteraction.ResultProvider(new TestUserInteraction()))
-        .withChangePropagationSpecifications(new BcsComponent2bcsStatemachineChangePropagationSpecification()).withViewTypes(viewTypes)
+        .withChangePropagationSpecifications(new Component2StateMachineChangePropagationSpecification()).withViewTypes(viewTypes)
         .buildAndInitialize();
       getDefaultView(model);
       return model;
@@ -64,8 +67,8 @@ public class VSUMExample {
   
   private static Collection<ViewType<?>> createDefaultViewTypes() {
     List<ViewType<?>> viewTypes = new ArrayList<>();
-viewTypes.add(ViewTypeFactory.createIdentityMappingViewType("model"));
-viewTypes.add(ViewTypeFactory.createIdentityMappingViewType("model2"));
+viewTypes.add(ViewTypeFactory.createIdentityMappingViewType("bcsComponent"));
+viewTypes.add(ViewTypeFactory.createIdentityMappingViewType("bcsStatemachine"));
     return viewTypes;
   }
 

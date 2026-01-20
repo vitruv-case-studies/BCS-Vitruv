@@ -1,0 +1,78 @@
+import org.eclipse.emf.ecore.util.EcoreUtil
+
+import tools.vitruv.methodologisttemplate.model.bcsComponent.System
+
+import "https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsComponent" as componentModel
+
+reactions: componentCleanup
+in reaction to changes in componentModel
+execute actions in componentModel
+
+reaction SetSignalInPort {
+  after element replaced at componentModel::Port[signal]
+  call delegateSignalInPortToConnectors (affectedEObject, newValue)
+}
+
+routine delegateSignalInPortToConnectors(componentModel::Port port, componentModel::Signal signal) {
+  update {
+    if (port.getPortComponentIn() !== null) {
+      createAndInsertConnectorsWithInputSignalCreation(port, signal)
+    }
+    else if (port.getPortComponentOut() !== null) {
+      createAndInsertConnectorsWithOutputSignalCreation(port, signal)
+    }
+  }
+}
+
+
+routine createAndInsertConnectorsWithOutputSignalCreation(componentModel::Port signalOutputPort, componentModel::Signal signal) {
+  match {
+    val signalInputs = retrieve many componentModel::Port corresponding to signal tagged "input"
+  }
+  update {
+    addCorrespondenceBetween(signalOutputPort, signal, "output")
+    val system = EcoreUtil.getRootContainer(signalOutputPort) as System
+    signalInputs.forEach [signalInputPort | createAndInsertConnector(system, signalOutputPort, signalInputPort)]
+  }
+}
+
+
+routine createAndInsertConnectorsWithInputSignalCreation(componentModel::Port signalInputPort, componentModel::Signal signal) {
+  match {
+    val signalOutputs = retrieve many componentModel::Port corresponding to signal tagged "output"
+  }
+  update {
+    addCorrespondenceBetween(signalInputPort, signal, "input")
+    val system = EcoreUtil.getRootContainer(signalInputPort) as System
+    signalOutputs.forEach [signalOutputPort| createAndInsertConnector(system, signalOutputPort, signalInputPort)]
+  }
+}
+
+
+routine createAndInsertConnector(componentModel::System system, componentModel::Port source, componentModel::Port destination) {
+  match {
+    require absence of componentModel::Connector corresponding to source with targetPort == destination
+  }
+  create {
+    val connector = new componentModel::Connector
+  }
+  update {
+    connector.id = EcoreUtil.generateUUID()
+    connector.sourcePort = source
+    connector.targetPort = destination
+    system.connectors.add(connector)
+    addCorrespondenceBetween(source, connector)
+	  addCorrespondenceBetween(destination, connector)
+  }
+}
+
+reaction ConnectorSetName {
+  after element componentModel::Connector inserted in componentModel::System[connectors]
+  call connectorSetName(newValue, affectedEObject)
+}
+
+routine connectorSetName(componentModel::Connector connector, componentModel::System system) {
+  update {
+    connector.name = connector.sourcePort.name + " To " + connector.targetPort.name
+  }
+}

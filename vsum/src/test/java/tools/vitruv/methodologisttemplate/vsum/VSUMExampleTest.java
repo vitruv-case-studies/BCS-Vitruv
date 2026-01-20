@@ -13,7 +13,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import mir.reactions.bcsComponent2bcsStatemachine.BcsComponent2bcsStatemachineChangePropagationSpecification;
+import mir.reations.component2StateMachine.Component2StateMachineChangePropagationSpecification;
+import mir.reations.stateMachine2Component.StateMachine2ComponentChangePropagationSpecification;
+import mir.reations.componentCleanup.ComponentCleanupChangePropagationSpecification;
+
 import tools.vitruv.change.testutils.TestUserInteraction;
 import tools.vitruv.framework.views.CommittableView;
 import tools.vitruv.framework.views.View;
@@ -50,7 +53,7 @@ public class VSUMExampleTest {
     return new VirtualModelBuilder()
         .withStorageFolder(projectPath)
         .withUserInteractorForResultProvider(new TestUserInteraction.ResultProvider(new TestUserInteraction()))
-        .withChangePropagationSpecifications(new BcsComponent2bcsStatemachineChangePropagationSpecification())
+        .withChangePropagationSpecifications(new Component2StateMachineChangePropagationSpecification())
         .buildAndInitialize();
   }
 

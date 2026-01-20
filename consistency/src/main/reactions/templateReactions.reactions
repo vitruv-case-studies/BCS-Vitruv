@@ -1,8 +1,8 @@
 
-import "http://vitruv.tools/methodologisttemplate/model" as model
-import "http://vitruv.tools/methodologisttemplate/model2" as model2
+import "https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsComponent" as bcsComponent
+import "https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsStatemachine" as bcsStatemachine
 
-reactions: model2Model2
-in reaction to changes in model
-execute actions in model2
+reactions: bcsComponent2bcsStatemachine
+in reaction to changes in bcsComponent
+execute actions in bcsStatemachine
 

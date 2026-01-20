@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/tools.vitruv.methodologisttemplate.model/target/generated-sources/ecore"
+    creationIcons="false" editDirectory="/tools.vitruv.methodologisttemplate.model.bcsComponent.edit/src"
+    editorDirectory="/tools.vitruv.methodologisttemplate.model.bcsComponent.editor/src"
+    modelPluginID="tools.vitruv.methodologisttemplate.bcsComponent" modelName="BcsComponent"
+    rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container" codeFormatting="true"
+    importerID="org.eclipse.emf.importer.ecore" copyrightFields="false" editPluginID="tools.vitruv.methodologisttemplate.model.bcsComponent.edit"
+    editorPluginID="tools.vitruv.methodologisttemplate.model.bcsComponent.editor"
+    importOrganizing="true">
+  <foreignModel>bcsComponent.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="BcsComponent" basePackage="tools.vitruv.methodologisttemplate.model"
+      disposableProviderFactory="true" ecorePackage="bcsComponent.ecore#/">
+    <genClasses ecoreClass="bcsComponent.ecore#//Component">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//Component/inputPorts"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//Component/outputPorts"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//Component/subcomponents"/>
+      <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference bcsComponent.ecore#//Component/parentComponent"/>
+    </genClasses>
+    <genClasses ecoreClass="bcsComponent.ecore#//Port">
+      <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference bcsComponent.ecore#//Port/portComponentIn"/>
+      <genFeatures property="None" notify="false" createChild="false" ecoreFeature="ecore:EReference bcsComponent.ecore#//Port/portComponentOut"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//Port/signal"/>
+    </genClasses>
+    <genClasses ecoreClass="bcsComponent.ecore#//Connector">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//Connector/sourcePort"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//Connector/targetPort"/>
+    </genClasses>
+    <genClasses ecoreClass="bcsComponent.ecore#//System">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//System/components"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//System/connectors"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference bcsComponent.ecore#//System/signals"/>
+    </genClasses>
+    <genClasses ecoreClass="bcsComponent.ecore#//Signal"/>
+    <genClasses image="false" ecoreClass="bcsComponent.ecore#//Identifier">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bcsComponent.ecore#//Identifier/id"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute bcsComponent.ecore#//Identifier/name"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

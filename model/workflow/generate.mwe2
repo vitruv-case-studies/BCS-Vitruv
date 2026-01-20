@@ -12,12 +12,12 @@ Workflow {
         platformUri = workspaceRoot
     }
         component = EcoreGenerator {
-        genModel = "platform:/resource/tools.vitruv.methodologisttemplate.model/src/main/ecore/model.genmodel"
+        genModel = "platform:/resource/tools.vitruv.methodologisttemplate.model/src/main/ecore/bcsComponent.genmodel"
         srcPath = "platform:/resource/sample-structure/target//tools.vitruv.methodologisttemplate.model/target/generated-sources/ecore"
         generateCustomClasses = false   
     }
     component = EcoreGenerator {
-        genModel = "platform:/resource/tools.vitruv.methodologisttemplate.model/src/main/ecore/model2.genmodel"
+        genModel = "platform:/resource/tools.vitruv.methodologisttemplate.model/src/main/ecore/bcsStatemachine.genmodel"
         srcPath = "platform:/resource/sample-structure/target//tools.vitruv.methodologisttemplate.model/target/generated-sources/ecore"
         generateCustomClasses = false   
     }

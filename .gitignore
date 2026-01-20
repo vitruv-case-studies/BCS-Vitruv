@@ -1,0 +1,11 @@
+# no gegit git nerated binaries
+**/bin/
+**/target/
+*.class
+*.jar
+
+# no generated EMF artefacts
+**/src-gen/
+**/*.edit/
+**/*.editor/
+**/*.tests/

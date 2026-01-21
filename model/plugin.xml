@@ -5,28 +5,12 @@
 -->
 
 <plugin>
-
-   <extension point="org.eclipse.emf.ecore.generated_package">
-      <!-- @generated model -->
-      <package
-            uri="http://vitruv.tools/methodologisttemplate/model"
-            class="tools.vitruv.methodologisttemplate.model.bcsComponent.ModelPackage"
-            genModel="src/main/ecore/bcsComponent.genmodel"/>
-   </extension>
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated bcsComponent -->
       <package
             uri="https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsComponent"
             class="tools.vitruv.methodologisttemplate.model.bcsComponent.BcsComponentPackage"
             genModel="src/main/ecore/bcsComponent.genmodel"/>
-   </extension>
-
-   <extension point="org.eclipse.emf.ecore.generated_package">
-      <!-- @generated model2 -->
-      <package
-            uri="https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsStatemachine"
-            class="tools.vitruv.methodologisttemplate.model.bcsStatemachine.Model2Package"
-            genModel="src/main/ecore/model2.genmodel"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">

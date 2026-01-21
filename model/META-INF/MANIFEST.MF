@@ -7,7 +7,14 @@ Bundle-Version: 1.0.0.qualifier
 Bundle-ClassPath: .
 Bundle-Vendor: %providerName
 Bundle-Localization: plugin
-Export-Package: tools.vitruv.methodologisttemplate.model.bcsComponent,
+Bundle-RequiredExecutionEnvironment: J2SE-1.5
+Export-Package: tools.vitruv.methodologisttemplate.model.model,
+ tools.vitruv.methodologisttemplate.model.model.impl,
+ tools.vitruv.methodologisttemplate.model.model.util,
+ tools.vitruv.methodologisttemplate.model.model2,
+ tools.vitruv.methodologisttemplate.model.model2.impl,
+ tools.vitruv.methodologisttemplate.model.model2.util,
+ tools.vitruv.methodologisttemplate.model.bcsComponent,
  tools.vitruv.methodologisttemplate.model.bcsComponent.impl,
  tools.vitruv.methodologisttemplate.model.bcsComponent.util,
  tools.vitruv.methodologisttemplate.model.bcsStatemachine,

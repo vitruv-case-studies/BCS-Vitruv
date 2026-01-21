@@ -1,4 +1,4 @@
-module tools.vitruv.framework.cli
+module tools.vitruv.methodologisttemplate.model
 
 import org.eclipse.emf.mwe2.ecore.EcoreGenerator
 import org.eclipse.emf.mwe.utils.StandaloneSetup
@@ -8,17 +8,17 @@ var workspaceRoot = ".."
 Workflow {
 
     bean = StandaloneSetup {
-        scanClassPath = true
-        platformUri = workspaceRoot
+    scanClassPath = true
+    platformUri = workspaceRoot
     }
         component = EcoreGenerator {
         genModel = "platform:/resource/tools.vitruv.methodologisttemplate.model/src/main/ecore/bcsComponent.genmodel"
-        srcPath = "platform:/resource/sample-structure/target//tools.vitruv.methodologisttemplate.model/target/generated-sources/ecore"
+        srcPath = "platform:/resource/tools.vitruv.methodologisttemplate.model/target/generated-sources/ecore"
         generateCustomClasses = false   
     }
     component = EcoreGenerator {
         genModel = "platform:/resource/tools.vitruv.methodologisttemplate.model/src/main/ecore/bcsStatemachine.genmodel"
-        srcPath = "platform:/resource/sample-structure/target//tools.vitruv.methodologisttemplate.model/target/generated-sources/ecore"
+        srcPath = "platform:/resource/tools.vitruv.methodologisttemplate.model/target/generated-sources/ecore"
         generateCustomClasses = false   
     }
 

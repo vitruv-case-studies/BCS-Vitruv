@@ -1,11 +1,12 @@
-# no gegit git nerated binaries
-**/bin/
-**/target/
-*.class
-*.jar
+# VS Code
+.vscode/
 
-# no generated EMF artefacts
-**/src-gen/
-**/*.edit/
-**/*.editor/
-**/*.tests/
+# Maven
+target/
+*.log
+.mvn/wrapper/*.jar
+
+# Eclipse
+META-INF
+build.properties
+plugin.properties

@@ -9,9 +9,9 @@ import java.util.List;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 
-import mir.reations.component2StateMachine.Component2StateMachineChangePropagationSpecification;
-import mir.reations.stateMachine2Component.StateMachine2ComponentChangePropagationSpecification;
-import mir.reations.componentCleanup.ComponentCleanupChangePropagationSpecification;
+import mir.reactions.component2StateMachine.Component2StateMachineChangePropagationSpecification;
+import mir.reactions.stateMachine2Component.StateMachine2ComponentChangePropagationSpecification;
+import mir.reactions.componentCleanup.ComponentCleanupChangePropagationSpecification;
 
 import tools.vitruv.change.testutils.TestUserInteraction;
 import tools.vitruv.framework.views.CommittableView;

@@ -1,0 +1,149 @@
+import org.eclipse.emf.ecore.util.EcoreUtil
+
+import tools.vitruv.methodologisttemplate.model.bcsStatemachine.State;
+import tools.vitruv.methodologisttemplate.model.bcsStatemachine.Region;
+
+import "https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsComponent" as componentModel
+import "https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsStatemachine" as statemachineModel
+
+reactions: component2StateMachine
+in reaction to changes in componentModel
+execute actions in statemachineModel
+
+
+reaction SystemInsertedAsRoot {
+    after element componentModel::System inserted as root
+    call createAndRegisterRootStateMachine(newValue)
+}
+
+routine createAndRegisterRootStateMachine(componentModel::System system) {
+    match {
+	    require absence of statemachineModel::StateMachine corresponding to system
+    }
+    create {
+      val stateMachine = new statemachineModel::StateMachine
+    }
+    update {
+      stateMachine.id = EcoreUtil.generateUUID()
+      persistProjectRelative(system, stateMachine, "BCS.bcsstatemachine")
+	    addCorrespondenceBetween(system, stateMachine)
+	}
+}
+
+
+reaction SystemSetName {
+  after attribute replaced at componentModel::System[name]
+  call statemachineSetName(newValue, affectedEObject)
+}
+
+routine statemachineSetName(String name, componentModel::System system) {
+  match {
+    val statemachine = retrieve statemachineModel::StateMachine corresponding to system
+  }
+  update {
+    statemachine.name = name
+  }
+}
+
+
+reaction SignalInsertedSystem {
+  after element componentModel::Signal inserted in componentModel::System[signals]
+  call createAndInsertCommunicationSignal(affectedEObject, newValue)
+}
+
+routine createAndInsertCommunicationSignal(componentModel::System system, componentModel::Signal signal) {
+  match {
+    require absence of statemachineModel::CommunicationSignal corresponding to signal
+    val stateMachine = retrieve statemachineModel::StateMachine corresponding to system
+  } 
+  create {
+    val comSignal = new statemachineModel::CommunicationSignal
+  }
+  update {
+    comSignal.id = EcoreUtil.generateUUID()
+    stateMachine.signals.add(comSignal)
+    addCorrespondenceBetween(signal, comSignal)
+  }
+}
+
+
+reaction SignalSetName {
+  after attribute replaced at componentModel::Signal[name]
+  call comSignalSetName(newValue, affectedEObject)
+}
+
+routine comSignalSetName(String name, componentModel::Signal signal) {
+  match {
+    val comSignal = retrieve statemachineModel::CommunicationSignal corresponding to signal
+  }
+  update {
+    comSignal.name = name
+  }
+}
+
+
+reaction ComponentInsertedIntoSystem {
+    after element componentModel::Component inserted in componentModel::System[components]
+    call createAndInsertRegion(affectedEObject, newValue)
+}
+
+routine createAndInsertRegion(componentModel::System system, componentModel::Component component) {
+    match {
+        val stateMachine = retrieve statemachineModel::StateMachine corresponding to system
+        require absence of statemachineModel::Region corresponding to component
+    }
+    create {
+        val region = new statemachineModel::Region
+        val state = new statemachineModel::State
+        val newParentRegion = new statemachineModel::Region
+    }
+    update {
+        region.id = EcoreUtil.generateUUID()
+        // Selection if region is gonna be contained in root or as a region's subregion
+        val isSubregion = userInteractor.confirmationDialogBuilder.message("Is it a subregion?").startInteraction()
+        if (!isSubregion) {
+            stateMachine.regions.add(region)
+        }
+        else {
+            // Selection in which region the subregion should be contained. This only work for a region selection that is not a subregion itself!
+            val parentRegionID = userInteractor.textInputDialogBuilder.message("In which parent region? (enter ID)").startInteraction()
+            var boolean exists = false
+            var parentRegion = newParentRegion
+            for (potentialParentRegion: stateMachine.regions) {
+                if (potentialParentRegion.id.equals(parentRegionID)) {
+                    parentRegion = potentialParentRegion
+                    exists = true
+                }
+            }
+            if (!exists) {
+                // Selection of the name of the new parent region
+                val parentRegionName = userInteractor.textInputDialogBuilder.message("New parent region name").startInteraction()
+                parentRegion.id = parentRegionID
+                parentRegion.name = parentRegionName
+                stateMachine.regions.add(parentRegion)
+            }
+            state.id = EcoreUtil.generateUUID()
+            state.subRegion.add(region)
+            parentRegion.states.add(state)
+        }
+        addCorrespondenceBetween(component, region)
+    }
+}
+
+
+reaction ComponentSetName {
+  after attribute replaced at componentModel::Component[name]
+  call regionSetName(newValue, affectedEObject)
+}
+
+routine regionSetName(String name, componentModel::Component component) {
+  match {
+    val region = retrieve statemachineModel::Region corresponding to component
+  }
+  update {
+    region.name = name
+    if (region.eContainer() instanceof State) {
+        (region.eContainer() as State).name = name
+    }
+  }
+}

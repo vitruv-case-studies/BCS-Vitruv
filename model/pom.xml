@@ -12,8 +12,9 @@
   </parent>
 
   <artifactId>tools.vitruv.methodologisttemplate.model</artifactId>
+
   <name>Model</name>
-  <description>Model package of the Vitruv cli thing</description>
+  <description />
 
   <build>
     <plugins>

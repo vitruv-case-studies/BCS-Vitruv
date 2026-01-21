@@ -1,0 +1,170 @@
+import org.eclipse.emf.ecore.util.EcoreUtil;
+
+import tools.vitruv.methodologisttemplate.model.bcsStatemachine.Region;
+
+
+
+import "https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsComponent" as componentModel
+import "https://tva.kastel.kit.edu/bcs/ecorebased/metamodels/bcsStatemachine" as statemachineModel
+
+reactions: stateMachine2Component
+in reaction to changes in statemachineModel
+execute actions in componentModel
+
+
+reaction StateMachineInsertedAsRoot {
+    after element statemachineModel::StateMachine inserted as root
+    call createAndRegisterRootSystem(newValue)
+}
+
+routine createAndRegisterRootSystem(statemachineModel::StateMachine stateMachine) {
+  match {
+		require absence of componentModel::System corresponding to stateMachine
+	}
+  create {
+    val system = new componentModel::System
+  }
+	update {
+    system.id = EcoreUtil.generateUUID()
+    persistProjectRelative(stateMachine, system, "BCS.bcscomponent")
+		addCorrespondenceBetween(stateMachine, system)
+	}
+}
+
+
+reaction StateMachineSetName {
+  after attribute replaced at statemachineModel::StateMachine[name]
+  call systemSetName(newValue, affectedEObject)
+}
+
+routine systemSetName(String name, statemachineModel::StateMachine stateMachine) {
+  match {
+    val system = retrieve componentModel::System corresponding to stateMachine
+  }
+  update {
+    system.name = name
+  }
+}
+
+
+reaction CommunicationSignalInsertedIntoStateMachine {
+  after element statemachineModel::CommunicationSignal inserted in statemachineModel::StateMachine[signals]
+  call createAndInsertSignal(affectedEObject, newValue)
+}
+
+routine createAndInsertSignal(statemachineModel::StateMachine stateMachine, statemachineModel::CommunicationSignal comSignal) {
+  match {
+    require absence of componentModel::Signal corresponding to comSignal
+    val system = retrieve componentModel::System corresponding to stateMachine
+  } 
+  create {
+    val signal = new componentModel::Signal
+  }
+  update {
+    signal.id = EcoreUtil.generateUUID()
+    system.signals.add(signal)
+    addCorrespondenceBetween(comSignal, signal)
+  }
+}
+
+
+reaction CommunicationSignalSetName {
+  after attribute replaced at statemachineModel::CommunicationSignal[name]
+  call signalSetName(newValue, affectedEObject)
+}
+
+routine signalSetName(String name, statemachineModel::CommunicationSignal comSignal) {
+  match {
+    val signal = retrieve componentModel::Signal corresponding to comSignal
+  }
+  update {
+    signal.name = name
+  }
+}
+
+
+reaction TransitionInsertedIntoRegion {
+	after element statemachineModel::Transition inserted in statemachineModel::Region[transitions]
+  call createAndInsertComponent(affectedEObject)
+}
+
+routine createAndInsertComponent(statemachineModel::Region region) {
+	match {
+		require absence of componentModel::Component corresponding to region
+    val system = retrieve componentModel::System corresponding to EcoreUtil.getRootContainer(region)
+	}
+  create {
+    val component = new componentModel::Component
+  }
+  update {
+    component.id = EcoreUtil.generateUUID()
+    system.components.add(component)
+		addCorrespondenceBetween(region, component)
+    if (region.name !== null) {
+      componentSetName(region.name, region)
+    }
+  }
+}
+
+
+reaction RegionSetName {
+  after attribute replaced at statemachineModel::Region[name]
+  call componentSetName(newValue, affectedEObject)
+}
+
+routine componentSetName(String name, statemachineModel::Region region) {
+  match {
+    val component = retrieve componentModel::Component corresponding to region
+  }
+  update {
+    component.name = name
+  }
+}
+
+
+reaction SignalInsertedIntoTrigger {
+  after element statemachineModel::CommunicationSignal inserted in statemachineModel::Trigger[receivedSignal]
+  call createAndInsertInputPort(affectedEObject.eContainer().eContainer() as Region, newValue)
+}
+
+routine createAndInsertInputPort(statemachineModel::Region region, statemachineModel::CommunicationSignal comSignal) {
+  match {
+    val component = retrieve componentModel::Component corresponding to region
+    val signal = retrieve componentModel::Signal corresponding to comSignal
+    require absence of componentModel::Port corresponding to region tagged "input_" + comSignal.id
+  }
+  create {
+    val port = new componentModel::Port
+  }
+  update {
+    port.id = EcoreUtil.generateUUID()
+    port.name = (component.name + " Input " + comSignal.name)
+    port.signal = signal
+    component.inputPorts.add(port)
+    addCorrespondenceBetween(port, region, "input_" + comSignal.id)
+  }
+}
+
+
+reaction SignalInsertedIntoBehavior {
+  after element statemachineModel::CommunicationSignal inserted in statemachineModel::Behavior[sentSignal]
+  call createAndInsertOutputPort(affectedEObject.eContainer().eContainer() as Region, newValue)
+}
+
+routine createAndInsertOutputPort(statemachineModel::Region region, statemachineModel::CommunicationSignal comSignal) {
+  match {
+    val component = retrieve componentModel::Component corresponding to region
+    val signal = retrieve componentModel::Signal corresponding to comSignal
+    require absence of componentModel::Port corresponding to region tagged "output_" + comSignal.id
+  }
+  create {
+    val port = new componentModel::Port
+  }
+  update {
+    port.id = EcoreUtil.generateUUID()
+    port.name = (component.name + " Output " + comSignal.name)
+    port.signal = signal
+    component.outputPorts.add(port)
+    addCorrespondenceBetween(port, region, "output_" + comSignal.id)
+  }
+}
